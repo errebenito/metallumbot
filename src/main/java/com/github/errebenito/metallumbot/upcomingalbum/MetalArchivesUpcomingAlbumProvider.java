@@ -6,9 +6,9 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.concurrent.ThreadLocalRandom;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 public class MetalArchivesUpcomingAlbumProvider implements RandomUpcomingAlbumProvider {
     private record CacheEntry(JsonNode data, Instant expiresAt) {
@@ -76,7 +76,7 @@ public class MetalArchivesUpcomingAlbumProvider implements RandomUpcomingAlbumPr
         );
     }
 
-    private JsonNode parseJSON(String json) throws JsonProcessingException {
+    private JsonNode parseJSON(String json) throws JacksonException {
         JsonNode root = mapper.readTree(json);
         JsonNode data = root.get("aaData");
         if (data == null || !data.isArray() || data.isEmpty()) {
